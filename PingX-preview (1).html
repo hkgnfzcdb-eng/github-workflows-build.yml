@@ -1,0 +1,78 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PING X معاينة</title>
+<style>
+:root{--n:#39ff14}
+body{margin:0;background:#000;color:#eee;font-family:sans-serif;text-align:center;padding:16px}
+h1{color:var(--n);letter-spacing:6px;margin:8px}
+.note{border:1px solid #cc0;color:#ee6;border-radius:10px;padding:8px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.card{background:#0e120e;border-radius:12px;padding:12px;font-size:11px;color:#888}
+.card b{display:block;color:var(--n);font-size:21px;margin-top:4px}
+.cosmic-toggle{display:inline-block;width:150px;height:70px;position:relative;direction:ltr}
+.toggle{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:2}
+.slider{position:absolute;inset:0;border-radius:40px;background:#111;border:2px solid #333;overflow:hidden}
+.cosmos{position:absolute;inset:0;background-image:radial-gradient(#fff6 1px,transparent 1px);background-size:19px 17px}
+.toggle-orb{position:absolute;top:11px;left:10px;width:44px;height:44px;transition:.4s cubic-bezier(.5,1.6,.4,1)}
+.inner-orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(#000 35%,#777 40%)}
+.ring{position:absolute;inset:-5px;border-radius:50%;border:1px solid #777;animation:p 2s infinite}
+.energy-line{position:absolute;width:24px;height:2px;background:var(--n);opacity:0;left:-30px}
+.energy-line:nth-of-type(2){top:20px}.energy-line:nth-of-type(3){top:34px;animation-delay:.6s!important}.energy-line:nth-of-type(4){top:48px;animation-delay:1.2s!important}
+.particles{position:absolute;top:33px;left:32px;transition:.4s;opacity:0}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--n);animation:f 1.6s infinite}
+.toggle:checked+.slider{background:#0b3d16;border-color:var(--n);box-shadow:0 0 20px #39ff1466}
+.toggle:checked+.slider .toggle-orb{left:92px}.toggle:checked+.slider .particles{left:114px;opacity:1}
+.toggle:checked+.slider .inner-orb{background:radial-gradient(#000 35%,var(--n) 40%)}
+.toggle:checked+.slider .ring{border-color:var(--n)}
+.toggle:checked+.slider .energy-line{animation:e 1.8s linear infinite}
+@keyframes p{to{transform:scale(1.4);opacity:0}}
+@keyframes e{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(130px)}}
+@keyframes f{0%{transform:rotate(var(--angle)) translateX(14px)}100%{transform:rotate(var(--angle)) translateX(34px);opacity:0}}
+/*
+ * From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/purple-mule-73
+ * MIT License, Copyright (c) Nawsome
+ */
+.px-spinner{position:relative;height:160px;font-size:16px}
+.px-spinner:before,.px-spinner:after{box-sizing:border-box;content:'';display:block;position:absolute;top:50%;left:50%;margin-top:-5em;margin-left:-5em;width:10em;height:10em;transform-style:preserve-3d;transform-origin:50%;perspective-origin:50% 50%;perspective:340px;background-size:10em 10em;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20266%20297%27%3E%3Cpath%20fill%3D%27%2339ff14%27%20d%3D%27M171.507813%2C3.25000038%20C226.208183%2C12.8577111%20297.112722%2C71.4912823%20250.895599%2C108.410155%20C216.582024%2C135.82031%20186.528405%2C97.0624964%20156.800774%2C85.7734346%20C127.073143%2C74.4843721%2076.8884632%2C84.2161462%2060.1289065%2C108.410153%20C-15.9804685%2C218.281247%20145.277344%2C296.667968%20145.277344%2C296.667968%20C145.277344%2C296.667968%20-25.4492187%2C257.242198%203.3984375%2C108.410155%20C16.3070661%2C41.8114174%2084.7275829%2C-11.9922985%20171.507813%2C3.25000038%20Z%27/%3E%3C/svg%3E")}
+.px-spinner:before{animation:750ms px-before infinite linear reverse}
+.px-spinner:after{animation:750ms px-after infinite linear}
+@keyframes px-before{from{transform:rotateX(60deg) rotateY(45deg) rotateZ(0deg)}to{transform:rotateX(60deg) rotateY(45deg) rotateZ(-360deg)}}
+@keyframes px-after{from{transform:rotateX(240deg) rotateY(45deg) rotateZ(0deg)}to{transform:rotateX(240deg) rotateY(45deg) rotateZ(360deg)}}
+.px-spinner[hidden]{display:none}
+</style>
+<h1>PING X</h1>
+<div class="note">معاينة ويب للواجهة، وليست التطبيق. لا يوجد VPN هنا. الأرقام إن ظهرت فهي زمن HTTP حقيقي من متصفحك، وليست بنق اللعبة.</div>
+<div class="px-spinner" hidden></div>
+<p id="flow" style="font-size:20px;font-weight:700;min-height:28px;margin:8px"></p>
+<label class="cosmic-toggle"><input class="toggle" type="checkbox"><div class="slider"><div class="cosmos"></div><div class="energy-line"></div><div class="energy-line"></div><div class="energy-line"></div><div class="toggle-orb"><div class="inner-orb"></div><div class="ring"></div></div><div class="particles">
+<div style="--angle:30deg" class="particle"></div><div style="--angle:60deg" class="particle"></div><div style="--angle:90deg" class="particle"></div><div style="--angle:120deg" class="particle"></div><div style="--angle:150deg" class="particle"></div><div style="--angle:180deg" class="particle"></div></div></div></label>
+<p id="status">متوقف</p>
+<div class="grid">
+<div class="card">HTTP LATENCY<b id="ping">—</b></div><div class="card">فشل الطلبات<b id="loss">—</b></div>
+<div class="card">DOWNLOAD<b id="down">—</b></div><div class="card">UPLOAD<b id="up">—</b></div></div>
+<script>
+const $=i=>document.getElementById(i),t=document.querySelector('.toggle');let run=0;
+const get=(u,o={})=>fetch(u,{cache:'no-store',signal:AbortSignal.timeout(8000),...o});
+async function speed(){
+ try{let s=performance.now();const b=await(await get('https://speed.cloudflare.com/__down?bytes=2000000')).blob();
+  if(b.size<2000000)throw 0;$('down').textContent=(b.size*8/(performance.now()-s)/1000).toFixed(1)+' Mbps'}catch(e){$('down').textContent='تعذر'}
+ try{let s=performance.now();const r=await get('https://speed.cloudflare.com/__up',{method:'POST',body:new Uint8Array(1000000)});
+  if(!r.ok)throw 0;$('up').textContent=(8000000/(performance.now()-s)/1000).toFixed(1)+' Mbps'}catch(e){$('up').textContent='تعذر'}
+}
+async function start(id){
+ const ping=()=>get('https://1.1.1.1/cdn-cgi/trace?'+Math.random(),{mode:'no-cors'});
+ $('status').textContent='جارٍ القياس…';
+ try{await ping()}catch(e){if(id==run)$('status').textContent='القياس محجوب هنا. نزّل الملف وافتحه في المتصفح.';return}
+ if(id!=run)return;$('status').textContent='يقيس اتصالك المباشر (بدون VPN)';speed();
+ const h=[];
+ while(id==run){const s=performance.now();let v=null;try{await ping();v=performance.now()-s}catch(e){}
+  if(id!=run)break;h.push(v);if(h.length>20)h.shift();
+  const ok=h.filter(x=>x!=null).sort((a,b)=>a-b);
+  $('ping').textContent=ok.length?Math.round(ok[ok.length>>1])+' ms':'—';
+  $('loss').textContent=Math.round(100*(h.length-ok.length)/h.length)+'%';
+  await new Promise(r=>setTimeout(r,1000))}
+}
+function set(on){run++;t.checked=on;document.querySelector('.px-spinner').hidden=!on;
+ ['ping','loss','down','up'].forEach(i=>$(i).textContent='—');$('status').textContent='متوقف';$('flow').textContent=on?'جاري التشغيل…':'';
+ if(on){const id=run;setTimeout(()=>{if(id==run)$('flow').textContent='تم التوصيل ✔ (تجريبي)'},5000);start(id)}}
+t.onchange=()=>set(t.checked);
+</script></html>
